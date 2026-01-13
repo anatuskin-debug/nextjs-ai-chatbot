@@ -1,0 +1,62 @@
+/* Общие стили для страницы */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: #f0f5ff;
+  color: #333;
+}
+
+/* Контейнер для игры */
+.game-container {
+  width: 90%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 25px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Заголовок игры */
+h1 {
+  text-align: center;
+  color: #0077b6;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+/* Счётчик очков */
+#score {
+  font-weight: bold;
+  font-size: 18px;
+  color: #005f86;
+}
+
+/* Кнопка */
+button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background-color: #0077b6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  margin: 15px 0;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #005f86;
+}
+
+/* Сообщение об результате */
+#message {
+  text-align: center;
+  margin-top: 15px;
+  font-style: italic;
+  color: #555;
+}

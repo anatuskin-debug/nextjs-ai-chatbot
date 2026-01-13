@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Угадай число!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <h1>Угадай число!</h1>
+    <p>Счёт: <span id="score">0</span></p>
+    <p>Время: <span id="timer">30</span> сек</p>
+    <input type="number" id="guess" placeholder="Введите число от 1 до 10" min="1" max="10">
+    <button id="checkBtn">Проверить</button>
+    <p id="message"></p>
+  </div>
+  <script>
+    // Переменные игры
+    let score = 0;
+    let timeLeft = 30;
+    let secretNumber = Math.floor(Math.random() * 10) + 1;
+    let timerInterval;
+
+    // Элементы DOM
+    const scoreElement = document.getElementById('score');
+    const timerElement = document.getElementById('timer');
+    const guessInput = document.getElementById('guess');
+    const checkBtn = document.getElementById('checkBtn');
+    const messageElement = document.getElementById('message');
+
+    // Функция запуска таймера
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        timerElement.textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          checkBtn.disabled = true;
+          guessInput.disabled = true;
+          messageElement.textContent = 'Время вышло! Игра окончена.';
+        }
+      }, 1000);
+    }
+
+    // Проверка ввода
+    function checkGuess() {
+      const userGuess = parseInt(guessInput.value);
+
+      if (isNaN(userGuess) || userGuess < 1 || userGuess > 10) {
+        messageElement.textContent = 'Введите число от 1 до 10!';
+        return;
+      }
+
+      // Запуск таймера при первом клике
+      if (timeLeft === 30) {
+        startTimer();
+      }
+
+      if (userGuess === secretNumber) {
+        score++;
+        scoreElement.textContent = score;
+        messageElement.style.color = 'green';
+        messageElement.textContent = 'Правильно! Вы угадали!';
+        secretNumber = Math.floor(Math.random() * 10) + 1;
+        guessInput.value = '';
+      } else if (userGuess < secretNumber) {
+        messageElement.style.color = 'red';
+        messageElement.textContent = 'Слишком мало! Попробуйте ещё.';
+      } else {
+        messageElement.style.color = 'red';
+        messageElement.textContent = 'Слишком много! Попробуйте ещё.';
+      }
+    }
+
+    // Обработчик клика
+    checkBtn.addEventListener('click', checkGuess);
+  </script>
+</body>
+</html>
